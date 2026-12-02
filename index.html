@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بحث علمي: أنواع التخمر - السنة الأولى ثانوي</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #273549;
+      --primary: #10b981;
+      --secondary: #38bdf8;
+      --amber: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    header {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 70%, #0c4a6e 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 0.8rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+
+    header p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto 1.2rem;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #06281e;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: var(--surface);
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1.2rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .page-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.8rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .page-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--secondary);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.15rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+
+    .page-card h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .page-card h3 {
+      font-size: 1.1rem;
+      color: var(--secondary);
+      margin: 1.1rem 0 0.4rem;
+    }
+
+    .page-card p {
+      margin-bottom: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    .page-card ul {
+      padding-right: 1.4rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .page-card li {
+      margin-bottom: 0.45rem;
+    }
+
+    .equation {
+      direction: ltr;
+      text-align: center;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 1.05rem;
+      color: #34d399;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+
+    .note-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-right: 4px solid var(--amber);
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      color: #fde68a;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      text-align: right;
+    }
+
+    th {
+      background: #0b1220;
+      color: var(--primary);
+    }
+
+    tr:nth-child(even) {
+      background: var(--surface-light);
+    }
+
+    /* المحاكي التفاعلي */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .sim-control {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .sim-control label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .sim-control select,
+    .sim-control input {
+      background: #0b1220;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.6rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .sim-output {
+      margin-top: 1.2rem;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .stat {
+      background: var(--surface);
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .stat span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stat strong {
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      nav, .actions, #simulator {
+        display: none;
+      }
+      header {
+        background: none;
+        color: #000000;
+        border-bottom: 2px solid #000;
+      }
+      header h1, header p, .page-card h2, .page-card h3, .page-card p {
+        color: #000000;
+      }
+      .page-card {
+        background: #ffffff;
+        border: 1px solid #ccc;
+        box-shadow: none;
+        page-break-after: always;
+      }
+      .equation {
+        background: #f4f4f4;
+        color: #000000;
+        border: 1px solid #999;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">مادة علوم الطبيعة والحياة • السنة الأولى ثانوي</div>
+    <h1>بحث علمي: أنواع التخمر (الكحولي، اللبني، والخلي)</h1>
+    <p>دراسة شاملة ومنظمة لآليات تحويل الطاقة الكيميائية الكامنة في المواد العضوية، شروطها، معادلاتها، وتطبيقاتها.</p>
+    <div class="actions">
+      <a href="#simulator" class="btn">تجربة المحاكي التفاعلي</a>
+      <button class="btn btn-outline" onclick="window.print()">طباعة البحث / حفظ PDF</button>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#intro">1. المقدمة</a>
+    <a href="#alcoholic">2. التخمر الكحولي</a>
+    <a href="#lactic">3. التخمر اللبني</a>
+    <a href="#acetic">4. التخمر الخلي</a>
+    <a href="#conclusion">5. المقارنة والخاتمة</a>
+    <a href="#simulator">المحاكي الحسابي</a>
+  </nav>
+
+  <main>
+    <!-- الصفحة 1: المقدمة -->
+    <section id="intro" class="page-card">
+      <span class="page-label">الصفحة 1 • المقدمة</span>
+      <h2>مدخل مفاهيمي حول التخمر وتحويل الطاقة</h2>
+      <p>
+        تُشكّل الطاقة المحور الأساسي لاستمرار الحياة داخل كل خلية حية؛ إذ تعتمد عليها الكائنات المجهرية والنباتات والحيوانات في إنجاز مختلف وظائفها الحيوية، مثل البناء الحيوي، الانقسام الخلوي، الحركة، والنقل النشط عبر الأغشية. وتستمد الخلايا هذه الطاقة غالباً من هدم المواد العضوية الغنية بالطاقة الكيميائية الكامنة، وفي مقدمتها <strong>الجلوكوز (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>)</strong>.
+      </p>
+      <p>
+        عند توفر <strong>ثنائي الأكسجين (O<sub>2</sub>)</strong>، تلجأ الخلايا الهوائية إلى ظاهرة <strong>التنفس الخلوي</strong> التي تهدم الجلوكوز هدماً كلياً محررةً طاقة كبيرة. أما في <strong>غياب ثنائي الأكسجين</strong> (وسط لا هوائي) أو عند نقصه الشديد، فتعتمد كائنات مجهرية وخلايا متخصصة على آلية بديلة للهدم الجزئي تُسمى <strong>التخمر</strong>، وهي ذات مردود طاقي ضعيف لكنها تسمح باستمرار إنتاج قدر محدود من الطاقة للبقاء.
+      </p>
+      <p>
+        وإلى جانب التخمر اللاهوائي المقرر في برنامج <strong>السنة الأولى ثانوي</strong> (التخمر الكحولي والتخمر اللبني)، تُستعمل في الصناعات الغذائية عمليات أخرى تُعرف تجارياً بالتخمر رغم حاجتها للأكسجين، وأبرزها <strong>التخمر الخلي</strong>.
+      </p>
+    </section>
+
+    <!-- الصفحة 2: التخمر الكحولي -->
+    <section id="alcoholic" class="page-card">
+      <span class="page-label">الصفحة 2 • النوع الأول</span>
+      <h2>التخمر الكحولي (Alcoholic Fermentation)</h2>
+      <h3>1. التعريف والوسط</h3>
+      <p>
+        هو عملية هدم جزئي للجلوكوز في <strong>وسط لا هوائي (غياب O<sub>2</sub>)</strong> لتحويل جزء صغير من طاقته الكيميائية الكامنة إلى طاقة قابلة للاستعمال (ATP)، مع بقاء جزء مهم من الطاقة مخزناً في الكحول الناتج.
+      </p>
+      <h3>2. الكائنات المتدخلة وشروط الحدوث</h3>
+      <ul>
+        <li><strong>الكائن الحي الدقيق:</strong> فطر <strong>خميرة الخبز</strong> (<em>Saccharomyces cerevisiae</em>)، وهو كائن وحيد الخلية اختياري اللاهوائية.</li>
+        <li><strong>شروط الحدوث:</strong> غياب ثنائي الأكسجين (O<sub>2</sub>)، توفر سكر الجلوكوز، ودرجة حرارة معتدلة (حوالي 25°م إلى 35°م).</li>
+      </ul>
+      <h3>3. المعادلة الكيميائية والنواتج</h3>
+      <div class="equation">C6H12O6  ───►  2 C2H5OH + 2 CO2 + طاقة ضئيلة (2 ATP)</div>
+      <ul>
+        <li><strong>الإيثانول (C<sub>2</sub>H<sub>5</sub>OH):</strong> كحول إيثيلي لا يزال يختزن طاقة كيميائية لعدم اكتمال الهدم.</li>
+        <li><strong>غاز ثنائي أكسيد الكربون (CO<sub>2</sub>):</strong> ينطلق ويعكّر رائق الكلس (ماء الجير).</li>
+        <li><strong>طاقة ضئيلة:</strong> تستغلها الخميرة في نشاطها الحيوي ويضيع جزء منها كحرارة.</li>
+      </ul>
+      <h3>4. التطبيقات العملية</h3>
+      <p>
+        يُستخدم أساساً في <strong>صناعة الخبز</strong>؛ حيث يؤدي انحباس غاز CO<sub>2</sub> داخل العجين إلى انتفاخه واكتسابه قواماً إسفنجياً خفيفاً، بينما يتبخر الإيثانول أثناء الطهي. كما يُستغل في إنتاج الوقود الحيوي.
+      </p>
+    </section>
+
+    <!-- الصفحة 3: التخمر اللبني -->
+    <section id="lactic" class="page-card">
+      <span class="page-label">الصفحة 3 • النوع الثاني</span>
+      <h2>التخمر اللبني (Lactic Fermentation)</h2>
+      <h3>1. التعريف والوسط</h3>
+      <p>
+        هو عملية هدم جزئي للجلوكوز في <strong>وسط لا هوائي (غياب O<sub>2</sub>)</strong> ينتج عنها <strong>حمض اللبن (حمض اللاكتيك)</strong> وطاقة ضئيلة، <strong>دون انطلاق أي غاز</strong>.
+      </p>
+      <h3>2. الكائنات والخلايا المتدخلة</h3>
+      <ul>
+        <li><strong>بكتيريا حمض اللبن:</strong> مثل <em>Lactobacillus</em> التي تحول سكريات الحليب إلى حمض اللبن في غياب الأكسجين.</li>
+        <li><strong>الخلايا العضلية:</strong> عند المجهود العضلي الشديد ونقص الأكسجين، تلجأ العضلة مؤقتاً إلى التخمر اللبني لإنتاج طاقة سريعة إضافية.</li>
+      </ul>
+      <h3>3. المعادلة الكيميائية والنواتج</h3>
+      <div class="equation">C6H12O6  ───►  2 C3H6O3 + طاقة ضئيلة (2 ATP)</div>
+      <ul>
+        <li><strong>حمض اللبن (C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>):</strong> يؤدي في الحليب إلى خفض درجة الحموضة وتخثر البروتينات (الكازين) لتشكيل الياغورت والجبن، بينما يسبب تراكمه في العضلات التعب العضلي.</li>
+        <li><strong>غياب غاز CO<sub>2</sub>:</strong> لا ينطلق غاز ثنائي أكسيد الكربون في هذا التفاعل.</li>
+      </ul>
+      <h3>4. التطبيقات العملية</h3>
+      <p>
+        يُعد الركيزة الأساسية في <strong>صناعة الياغورت، الأجبان، واللبن الرائب</strong>، إضافة إلى تخليل الخضر وحفظ الأغذية بفضل الوسط الحمضي الذي يحد من نمو الجراثيم المفسدة.
+      </p>
+    </section>
+
+    <!-- الصفحة 4: التخمر الخلي -->
+    <section id="acetic" class="page-card">
+      <span class="page-label">الصفحة 4 • النوع الثالث</span>
+      <h2>التخمر الخلي (Acetic Fermentation)</h2>
+      <h3>1. المفهوم والتوضيح العلمي</h3>
+      <p>
+        يُعرف شائعاً باسم <strong>التخمر الخلي</strong> أو تخمر حمض الخليك، لكنه يُصنف علمياً ضمن <strong>الأكسدة الحيوية الهوائية</strong> لأنه يتطلب وجود <strong>ثنائي الأكسجين (O<sub>2</sub>)</strong> لتحويل الكحول الإيثيلي إلى حمض الخليك.
+      </p>
+      <h3>2. الكائنات المسؤولة وشروط الحدوث</h3>
+      <ul>
+        <li><strong>الكائن المجهري:</strong> بكتيريا حمض الخليك وأشهرها جنس <strong>الأسيتوباكتر</strong> (<em>Acetobacter</em>).</li>
+        <li><strong>شروط الحدوث:</strong> وجود الإيثانول (C<sub>2</sub>H<sub>5</sub>OH) كمادة أولية، توفر <strong>ثنائي الأكسجين (O<sub>2</sub>)</strong> بوفرة (وسط هوائي)، ودرجة حرارة مناسبة (25°م - 30°م).</li>
+      </ul>
+      <h3>3. المعادلة الكيميائية والنواتج</h3>
+      <div class="equation">C2H5OH + O2  ───►  CH3COOH + H2O + طاقة</div>
+      <ul>
+        <li><strong>حمض الخليك (CH<sub>3</sub>COOH):</strong> الحمض العضوي الفعال في الخل.</li>
+        <li><strong>الماء (H<sub>2</sub>O) وطاقة:</strong> تستفيد منها البكتيريا في نشاطها الحيوي.</li>
+      </ul>
+      <div class="note-box">
+        <strong>تنبيه منهجي للسنة الأولى ثانوي:</strong> في درس التخمر بالمنهاج الدراسي، يُشترط غياب الأكسجين (التخمر الكحولي واللبني)، أما التخمر الخلي فهو عملية <strong>هوائية</strong> تُدرج هنا لإثراء الجانب الصناعي والغذائي (صناعة الخل الطبيعي).
+      </div>
+    </section>
+
+    <!-- الصفحة 5: المقارنة والخاتمة -->
+    <section id="conclusion" class="page-card">
+      <span class="page-label">الصفحة 5 • المقارنة والخاتمة</span>
+      <h2>جدول مقارن وخاتمة البحث</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>معيار المقارنة</th>
+            <th>التخمر الكحولي</th>
+            <th>التخمر اللبني</th>
+            <th>التخمر الخلي</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>شرط الوسط</strong></td>
+            <td>لا هوائي (غياب O<sub>2</sub>)</td>
+            <td>لا هوائي (غياب O<sub>2</sub>)</td>
+            <td>هوائي (وجود O<sub>2</sub>)</td>
+          </tr>
+          <tr>
+            <td><strong>المادة الأولية</strong></td>
+            <td>الجلوكوز (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>)</td>
+            <td>الجلوكوز (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>)</td>
+            <td>الإيثانول (C<sub>2</sub>H<sub>5</sub>OH)</td>
+          </tr>
+          <tr>
+            <td><strong>الكائن المتدخل</strong></td>
+            <td>خميرة الخبز</td>
+            <td>بكتيريا اللبن / العضلة</td>
+            <td>بكتيريا الأسيتوباكتر</td>
+          </tr>
+          <tr>
+            <td><strong>الناتج العضوي</strong></td>
+            <td>إيثانول (C<sub>2</sub>H<sub>5</sub>OH)</td>
+            <td>حمض اللبن (C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>)</td>
+            <td>حمض الخليك (CH<sub>3</sub>COOH)</td>
+          </tr>
+          <tr>
+            <td><strong>انطلاق CO<sub>2</sub></strong></td>
+            <td>نعم ينطلق</td>
+            <td>لا ينطلق</td>
+            <td>لا ينطلق</td>
+          </tr>
+          <tr>
+            <td><strong>أهم التطبيقات</strong></td>
+            <td>صناعة الخبز والوقود الحيوي</td>
+            <td>صناعة الياغورت والجبن</td>
+            <td>صناعة الخل الطبيعي</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>خاتمة</h3>
+      <p style="margin-top: 1rem;">
+        يتضح في ختام هذا البحث أن الكائنات الحية تمتلك آليات متنوعة لاستغلال المواد العضوية وفق شروط الوسط. ففي غياب الأكسجين، يتيح <strong>التخمر الكحولي</strong> و<strong>التخمر اللبني</strong> هدم الجلوكوز هدماً جزئياً بمردود طاقي ضعيف مقارنة بالتنفس الخلوي، بينما يمثل <strong>التخمر الخلي</strong> عملية أكسدة هوائية تحوّل الإيثانول إلى حمض الخليك، مما يمنح هذه الظواهر أهمية علمية واقتصادية كبيرة في حياتنا اليومية.
+      </p>
+    </section>
+
+    <!-- أداة محاكاة تفاعلية -->
+    <section id="simulator" class="page-card">
+      <span class="page-label">أداة تفاعلية</span>
+      <h2>محاكي حساب نواتج التخمر والتنفس</h2>
+      <div class="sim-grid">
+        <div class="sim-control">
+          <label for="processType">اختر العملية الحيوية:</label>
+          <select id="processType" onchange="calculateYield()">
+            <option value="alcoholic">التخمر الكحولي (لا هوائي)</option>
+            <option value="lactic">التخمر اللبني (لا هوائي)</option>
+            <option value="acetic">التخمر الخلي (هوائي - أكسدة الإيثانول)</option>
+            <option value="respiration">التنفس الخلوي (هوائي - للمقارنة)</option>
+          </select>
+        </div>
+        <div class="sim-control">
+          <label for="molesInput">كمية المادة الأولية (mol):</label>
+          <input type="number" id="molesInput" value="1" min="0.1" step="0.1" oninput="calculateYield()" />
+        </div>
+      </div>
+
+      <div class="sim-output" id="simOutput"></div>
+    </section>
+  </main>
+
+  <footer>
+    بحث دراسي حول أنواع التخمر • مصمم بصيغة HTML/CSS/JS قابلة للتعديل والطباعة
+  </footer>
+
+  <script>
+    function calculateYield() {
+      const type = document.getElementById("processType").value;
+      const moles = Math.max(0, parseFloat(document.getElementById("molesInput").value) || 0);
+      const output = document.getElementById("simOutput");
+
+      let data = [];
+
+      if (type === "alcoholic") {
+        data = [
+          { label: "الوسط", value: "لا هوائي (-O2)" },
+          { label: "الإيثانول الناتج", value: (moles * 2).toFixed(2) + " mol" },
+          { label: "غاز CO2 المنطلق", value: (moles * 2).toFixed(2) + " mol" },
+          { label: "الطاقة التقديرية", value: (moles * 2).toFixed(1) + " ATP" }
+        ];
+      } else if (type === "lactic") {
+        data = [
+          { label: "الوسط", value: "لا هوائي (-O2)" },
+          { label: "حمض اللبن الناتج", value: (moles * 2).toFixed(2) + " mol" },
+          { label: "غاز CO2 المنطلق", value: "0.00 mol" },
+          { label: "الطاقة التقديرية", value: (moles * 2).toFixed(1) + " ATP" }
+        ];
+      } else if (type === "acetic") {
+        data = [
+          { label: "الوسط", value: "هوائي (+O2)" },
+          { label: "حمض الخليك الناتج", value: (moles * 1).toFixed(2) + " mol" },
+          { label: "الماء الناتج (H2O)", value: (moles * 1).toFixed(2) + " mol" },
+          { label: "غاز CO2 المنطلق", value: "0.00 mol" }
+        ];
+      } else {
+        data = [
+          { label: "الوسط", value: "هوائي (+O2)" },
+          { label: "غاز CO2 المنطلق", value: (moles * 6).toFixed(2) + " mol" },
+          { label: "الماء الناتج (H2O)", value: (moles * 6).toFixed(2) + " mol" },
+          { label: "الطاقة التقديرية", value: (moles * 36).toFixed(1) + " ATP" }
+        ];
+      }
+
+      output.innerHTML = data
+        .map(item => `<div class="stat"><span>${item.label}</span><strong>${item.value}</strong></div>`)
+        .join("");
+    }
+
+    calculateYield();
+  </script>
+</body>
+</html>
